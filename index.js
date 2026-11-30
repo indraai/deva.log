@@ -79,7 +79,6 @@ const LogDeva = new Deva({
         this.vars.pending.delete(write);				
       }
     },
-
   },
   methods: {},
   onReady(data, resolve) {
@@ -89,7 +88,6 @@ const LogDeva = new Deva({
     const client_id = this.client().id;
     this.vars.pending = new Set();
     this.vars.database = `${database}_${client_id}`;
-
     this.prompt(`${this.vars.messages.ready} > VLA:${VLA.uid}`);
     return resolve(data);
   },
