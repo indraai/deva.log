@@ -61,8 +61,6 @@
     "Deva",
     "Log Deva",
     "Indra.ai",
-    "Deva.space",
-    "Deva.cloud",
     "Deva.world",
     "Quinn Michaels",
     "Quinn A Michaels",
@@ -74,7 +72,7 @@
     "url": "https://github.com/indraai/deva.log/issues"
   },
   "dependencies": {
-    "@indra.ai/deva": "^1.67.26",
+    "@indra.ai/deva": "^1.67.27",
     "mongodb": "^7.9.1"
   },
   "data": {
@@ -127,6 +125,8 @@
       }
     },
     "vars": {
+      "pending": false,
+      "database": false,
       "messages": {
         "init": "🟠 INIT",
         "start": "🔵 START",

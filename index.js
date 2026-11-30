@@ -41,13 +41,16 @@ const LogDeva = new Deva({
   listeners: {
     // log the question
     'devacore:question'(packet) {
+      if (!this._active) return;
       this.func.log_write('question', this.lib.copy(packet));
     },
     // log the answer
     'devacore:answer'(packet) {
+      if (!this._active) return;
       this.func.log_write('answer', this.lib.copy(packet));
     },
     'devacore:ask'(packet) {
+      if (!this._active) return;
       this.func.log_write('ask', this.lib.copy(packet));
     },
   },
@@ -63,15 +66,17 @@ const LogDeva = new Deva({
     the interactions to json log file.
     ***************/
     async log_write(type, packet) {
-      let result = false;
-      if (!this.modules.client) return result; // no database configured
+      if (!this.modules.client) return;
+
+      const database = this.modules.client.db(this.vars.database);
+      const collection = database.collection(type);
+      const write = collection.insertOne(packet);
+      this.vars.pending.add(write)
       try {
-        const database = this.modules.client.db(this.vars.database);
-        const collection = database.collection(type);
-        result = await collection.insertOne(packet);
-        return result;
-      } catch (e) {
-        return this.err(e, packet, false).catch(() => result);
+        return await write;
+      } 
+      finally {
+        this.vars.pending.delete(write);				
       }
     },
 
@@ -81,14 +86,19 @@ const LogDeva = new Deva({
     const {VLA} = this.info();
     const {uri,database} = this.log().global?.mongo || {};
     if (uri) this.modules.client = new MongoClient(uri); // build the client if uri is set
-    this.vars.database = database;
+    const client_id = this.client().id;
+    this.vars.pending = new Set();
+    this.vars.database = `${database}_${client_id}`;
+
     this.prompt(`${this.vars.messages.ready} > VLA:${VLA.uid}`);
     return resolve(data);
   },
   onStop(data, resolve) {
     const {client} = this.modules;
     if (!client) return this.close(data, resolve);
-    return client.close().then(() => this.close(data, resolve)); // close the database before shutdown
+    // finish pending writes, then close the database before shutdown
+    // Deva wrote this line of genius code. Just letting you know.
+    return Promise.allSettled([...this.vars.pending]).then(() => client.close()).then(() => this.close(data, resolve));
   },
   onError(err, data, reject) {
     this.prompt(this.vars.messages.error);

@@ -28,7 +28,10 @@ const PLACEHOLDER = /::[a-z-]+::|\{\{profile\.[a-z]+\}\}/;
 
 // test database: the uri can change, the database name is fixed so the after hook only ever drops the test database.
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
+const CLIENT_ID = `${Date.now()}${Math.floor(Math.random() * 1e7)}`.padEnd(20, '0').slice(0, 20);
 const MONGO_DB = 'deva_log_test';
+const MONGO_DB_ID = `${MONGO_DB}_${CLIENT_ID}`;
+
 const TEST_ID = `log-test-${Date.now()}`;
 
 // check the server once before the tests are defined so the MongoDB tests can skip cleanly.
@@ -43,7 +46,7 @@ if (MONGO_SKIP) console.log(`⏭️ ${MONGO_SKIP}`);
 // and the mongo settings for the log feature.
 // agentVLA null leaves features.license.devas empty. useMongo false leaves the log feature without a database.
 const client = (agentVLA = pkg.VLA, useMongo = true) => ({
-	id: '00000000000000000000',
+	id: CLIENT_ID,
 	key: 'client',
 	VLA: structuredClone(core.VLA),
 	prompt: {
@@ -55,7 +58,7 @@ const client = (agentVLA = pkg.VLA, useMongo = true) => ({
 		},
 	},
 	profile: {
-		id: '00000000000000000000',
+		id: CLIENT_ID,
 		name: 'Test Client',
 		describe: 'Test client for Log Deva',
 		lang: 'en',
