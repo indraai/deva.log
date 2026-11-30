@@ -66,7 +66,7 @@ const LogDeva = new Deva({
     the interactions to json log file.
     ***************/
     async log_write(type, packet) {
-      if (!this.modules.client) return;
+      if (!this.modules.client) return false;
 
       const database = this.modules.client.db(this.vars.database);
       const collection = database.collection(type);
