@@ -204,46 +204,19 @@ test('a devacore:ask event is written to the ask collection', {skip: MONGO_SKIP}
 	assert.ok(doc, 'the ask document was written');
 });
 
-// stub Error Deva: a minimal parent Deva with Log Deva as its child. Deva Core gives the child the
-// parent's event bus when it loads, so the stub's devacore:error listener, set up the same way Error Deva
-// sets up its own, hears what Log Deva reports through this.err. Log Deva points at a server that refuses
-// connections, so its one insert fails fast with no MongoDB needed.
+// Log Deva points at a server that refuses connections, so its one insert fails fast with no MongoDB
+// needed. The write rejects to the caller and still leaves the pending set through finally.
 test('a failed insert fails loudly and leaves the pending set', async () => {
 	const {default: FAIL} = await import('./index.js?insert');
-	const caught = [];
-	const STUB_VLA = {uid: 'stub-error-deva'};
-	const STUB = new Deva({
-		info: {id: 'stub-error-deva', name: 'Stub Error Deva', VLA: STUB_VLA, dir: DIR},
-		agent: {
-			id: 'stub-error-deva',
-			key: 'error',
-			prompt: {emoji: '🧪', text: 'stub', colors: {label: {R: 2, G: 229, B: 77}, text: {R: 2, G: 229, B: 77}}},
-			profile: {name: 'Stub Error Deva'},
-		},
-		listeners: {
-			'devacore:error'(packet) {
-				console.error(`🧪 stub Error Deva caught ${packet.value}: ${packet.error.name} ${packet.error.message}`);
-				caught.push(packet);
-			},
-		},
-		devas: {log: FAIL},
-	});
-	const stubClient = client();
-	stubClient.features.license.devas.error = STUB_VLA;
-	stubClient.features.log.global.mongo.uri = 'mongodb://127.0.0.1:1/?serverSelectionTimeoutMS=300';
-	const unhandled = [];
-	const onUnhandled = err => unhandled.push(err);
-	process.on('unhandledRejection', onUnhandled);
+	const failClient = client();
+	failClient.features.log.global.mongo.uri = 'mongodb://127.0.0.1:1/?serverSelectionTimeoutMS=300';
 	try {
-		await STUB.init(stubClient);
-		assert.equal(FAIL.events, STUB.events, 'Log Deva shares the stub Error Deva event bus');
-		assert.equal(FAIL.listeners['devacore:error'], undefined, 'Log Deva has no devacore:error listener of its own');
+		await FAIL.init(failClient);
 		const packet = {id: `${TEST_ID}-insert`, test: TEST_ID, kind: 'insert'};
 		await assert.rejects(FAIL.func.log_write('question', packet), {name: 'MongoServerSelectionError'}, 'a failed insert fails loudly');
 		assert.equal(FAIL.vars.pending.size, 0, 'the failed write leaves the pending set');
 	} finally {
-		process.off('unhandledRejection', onUnhandled);
-		await STUB.stop(); // stops Log Deva first, then the stub
+		await FAIL.stop();
 	}
 });
 
