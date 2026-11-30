@@ -208,7 +208,7 @@ test('a devacore:ask event is written to the ask collection', {skip: MONGO_SKIP}
 // parent's event bus when it loads, so the stub's devacore:error listener, set up the same way Error Deva
 // sets up its own, hears what Log Deva reports through this.err. Log Deva points at a server that refuses
 // connections, so its one insert fails fast with no MongoDB needed.
-test('a failed insert is handed to the stub Error Deva once and log_write answers false', async () => {
+test('a failed insert fails loudly and leaves the pending set', async () => {
 	const {default: FAIL} = await import('./index.js?insert');
 	const caught = [];
 	const STUB_VLA = {uid: 'stub-error-deva'};

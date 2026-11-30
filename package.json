@@ -44,7 +44,7 @@
     }
   ],
   "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-  "description": "The Log Deva is the manager of the logging events in Deva.space, Deva.cloud, Deva.world.",
+  "description": "The Log Deva is the manager of the logging events in Indra.ai and Deva.world.",
   "homepage": "https://github.com/indraai/deva.log#readme",
   "main": "index.js",
   "type": "module",
