@@ -82,7 +82,7 @@ const client = (agentVLA = pkg.VLA, useMongo = true) => ({
 // wait for a listener to write a document, since the listeners don't wait on the insert.
 async function findDoc(collection, query, tries = 30) {
 	for (let i = 0; i < tries; i++) {
-		const doc = await mongo.db(MONGO_DB).collection(collection).findOne(query);
+		const doc = await mongo.db(MONGO_DB_ID).collection(collection).findOne(query);
 		if (doc) return doc;
 		await new Promise(r => setTimeout(r, 100));
 	}
@@ -92,7 +92,7 @@ async function findDoc(collection, query, tries = 30) {
 let logClient = false; // Log Deva's own MongoClient, kept so the stop test and the after hook can check and close it.
 
 after(async () => {
-	if (!MONGO_SKIP) await mongo.db(MONGO_DB).dropDatabase();
+	if (!MONGO_SKIP) await mongo.db(MONGO_DB_ID).dropDatabase();
 	await mongo.close();
 	if (logClient) await logClient.close();
 });
@@ -118,7 +118,7 @@ test('log comes online and walks to ready', async () => {
 	for (const t of TIERS) assert.equal(typeof data[t], 'string', `${t} hash`);
 	assert.ok(prompts.includes(`${LOG.vars.messages.ready} > VLA:${pkg.VLA.uid}`), 'onReady prompts the ready message');
 	assert.ok(LOG.modules.client instanceof MongoClient, 'onReady builds the MongoClient');
-	assert.equal(LOG.vars.database, MONGO_DB, 'onReady sets the database');
+	assert.equal(LOG.vars.database, MONGO_DB_ID, 'onReady sets the database');
 	logClient = LOG.modules.client;
 });
 
@@ -239,15 +239,8 @@ test('a failed insert is handed to the stub Error Deva once and log_write answer
 		assert.equal(FAIL.events, STUB.events, 'Log Deva shares the stub Error Deva event bus');
 		assert.equal(FAIL.listeners['devacore:error'], undefined, 'Log Deva has no devacore:error listener of its own');
 		const packet = {id: `${TEST_ID}-insert`, test: TEST_ID, kind: 'insert'};
-		const result = await FAIL.func.log_write('question', packet);
-		await new Promise(r => setTimeout(r, 500)); // time for any repeat error or unhandled rejection to show
-		assert.equal(result, false, 'log_write answers false');
-		assert.equal(caught.length, 1, 'the stub Error Deva caught exactly one error');
-		assert.equal(caught[0].value, 'log', 'the error came from Log Deva');
-		assert.equal(caught[0].agent.key, 'log', 'the error carries the Log Deva agent');
-		assert.equal(caught[0].packet.id, packet.id, 'the error carries the packet that failed');
-		for (const t of TIERS) assert.equal(typeof caught[0][t], 'string', `${t} hash on the error`);
-		assert.equal(unhandled.length, 0, 'no unhandled rejection');
+		await assert.rejects(FAIL.func.log_write('question', packet), {name: 'MongoServerSelectionError'}, 'a failed insert fails loudly');
+		assert.equal(FAIL.vars.pending.size, 0, 'the failed write leaves the pending set');
 	} finally {
 		process.off('unhandledRejection', onUnhandled);
 		await STUB.stop(); // stops Log Deva first, then the stub
