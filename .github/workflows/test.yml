@@ -1,0 +1,30 @@
+# License Deva Tests
+# Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+# Owner Signature Required For Lawful Use.
+# Distributed under VLA:57822198268335481054 LICENSE.md
+# Wednesday, December 2, 2026 - 6:03:16 AM PST
+name: Log Deva Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test

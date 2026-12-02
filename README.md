@@ -41,11 +41,11 @@ Log Deva reads two features from the client you pass to `init()`. The feature da
 		"global": [],
 		"devas": {
 			"log": {
-				"uid": "50322929256393520124",
+				"uid": "62447905764548135244",
 				"time": 1795221712972,
 				"iso": "2026-11-21T00:41:52.972Z",
 				"utc": "Sat, 21 Nov 2026 00:41:52 GMT",
-				"date": "Friday, November 20, 2026 - 4:41:52 PM",
+				"date": "Wednesday, December 2, 2026 - 11:42:32 AM",
 				"license": "34948472480559228528",
 				"fingerprint": "HWA3wRnWj6us9+DFsK9JK3LP2R250C4iS7puNa+WMRY=",
 				"client": "27l9CQgHobrMikrhkiVH3N6A2GYIwOT/TBGhygYgf5k=",
@@ -99,7 +99,7 @@ const data = await LogDeva.init(client); // client data provided by your loader
 console.log(data.id.uid);
 ```
 
-When the license checks pass, Log Deva walks start, enter, done and ready. In `onReady` it reads `this.log().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, and prompts `🪵 Log Deva Ready > VLA:50322929256393520124`.
+When the license checks pass, Log Deva walks start, enter, done and ready. In `onReady` it reads `this.log().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, and prompts `🪵 Log Deva Ready > VLA:62447905764548135244`.
 
 Log Deva listens on its own event bus. When it is loaded as a child Deva, Deva Core gives it the parent's event bus, so it hears the questions, answers and asks of every Deva on that bus.
 
@@ -216,5 +216,5 @@ Thank you for choosing Log Deva for your logging and event tracking needs. If yo
 
 Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 Owner Signature Required For Lawful Use.  
-Distributed under VLA:50322929256393520124 LICENSE.md  
-Friday, November 20, 2026 - 4:41:52 PM PST
+Distributed under VLA:62447905764548135244 LICENSE.md  
+Wednesday, December 2, 2026 - 11:42:32 AM PST

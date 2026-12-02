@@ -1,20 +1,20 @@
 {
-  "id": "62880504107552408888",
+  "id": "62447905764548135244",
   "name": "@indra.ai/deva.log",
   "version": "0.20.30",
-  "license": "VLA:62880504107552408888 LICENSE.md",
+  "license": "VLA:62447905764548135244 LICENSE.md",
   "VLA": {
-    "uid": "50322929256393520124",
-    "time": 1795221712972,
-    "iso": "2026-11-21T00:41:52.972Z",
-    "utc": "Sat, 21 Nov 2026 00:41:52 GMT",
-    "date": "Friday, November 20, 2026 - 4:41:52 PM",
-    "license": "34948472480559228528",
-    "fingerprint": "HWA3wRnWj6us9+DFsK9JK3LP2R250C4iS7puNa+WMRY=",
-    "client": "27l9CQgHobrMikrhkiVH3N6A2GYIwOT/TBGhygYgf5k=",
-    "agent": "nJCa4yJAQOLtusCoXpoJVQa2S+xlRmvhM8sH6OGitmU=",
-    "machine": "DBbSJYoWSzinxR+Kc/RVauFEWkhuAR7uNc1TFUwGIHw=",
-    "core_hash": "1kUD+ES1UUYRhyVI1ZBpfQt/fZit44Z8/H1UkYAEnnw=",
+    "uid": "62447905764548135244",
+    "time": 1796240552899,
+    "iso": "2026-12-02T19:42:32.899Z",
+    "utc": "Wed, 02 Dec 2026 19:42:32 GMT",
+    "date": "Wednesday, December 2, 2026 - 11:42:32 AM",
+    "license": "57822198268335481054",
+    "fingerprint": "a5keR96iBYwKgjW1HY2WaURornHzJV3ZRrTE1hM6jMs=",
+    "client": "0S+OaSZdPWP21+trZakD9WK7j/qQuS691Lw5r0jEGDE=",
+    "agent": "LbdGw8LQUOWFyGiTskf1RkOznxMANXHW0Puut3LZ0Po=",
+    "machine": "tTuh68VMAtwEFSAGJujRjsrwdvYHTLiUBgNRMUy417c=",
+    "core_hash": "N8ANZks5rrFXZ0tyR3WcDqjBRKi8EKkjUDy5kvvPUCM=",
     "status": "vedic",
     "warning": "⚡️ Deva declares UNLAWFUL USE, MODIFICATION, INSTALLATION, DUPLICATION, DISTRIBUTION, INTERACTION, or IMPLEMENTATION constitutes VEDIC SAHASA a CRIME of the HIGHEST DEGREE. A FINE amounting to 1000 PANAS (1 pana = 3.5 grams of gold) for each INSTANCE has been ORDAINED the PUNISHMENT for SAHASA of the HIGHEST DEGREE.",
     "notice": "Any USE or INTERACTION with Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA.",
@@ -23,9 +23,9 @@
     "creator": "Quinn Michaels",
     "salute": "🤝🫡🪪🕉🇺🇸",
     "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-    "md5": "PjS0ZaNpEd1ab5PH7J9VGg==",
-    "sha256": "KaYxC/Bo6jx1emFDy19SW8/4GDoJH0yZgIreUipc/+k=",
-    "sha512": "etdDlGM2j69Fv493+AMrLDWMQ1LjXE7LqIBeBz/Ji5HVa3kpjYc5Z4Rb4CWOSgeb0dIaAgWsiUuXouETW9w0zg=="
+    "md5": "19TkQPMFZJwMKFJQsVTnlA==",
+    "sha256": "MCT66lHHMrb/4ptT7hVu4cLUyLR+IlU3wJeE+zpBtxs=",
+    "sha512": "70R4SCnIPGI2I+EqIkJ67j2l8JcO/alSwmw5XXSHWw37C79xXa/AoGP2dCJajgUBAp2W0RK9RTh27fYdfcLdPw=="
   },
   "author": {
     "name": "Quinn Michaels",
@@ -45,7 +45,7 @@
   ],
   "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
   "description": "The Log Deva is the manager of the logging events in Indra.ai and Deva.world.",
-  "homepage": "https://github.com/indraai/deva.log#readme",
+  "homepage": "https://deva.world/devas/log",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -72,12 +72,12 @@
     "url": "https://github.com/indraai/deva.log/issues"
   },
   "dependencies": {
-    "@indra.ai/deva": "^1.67.27",
+    "@indra.ai/deva": "^1.68.4",
     "mongodb": "^7.9.1"
   },
   "data": {
     "agent": {
-      "id": "62880504107552408888",
+      "id": "62447905764548135244",
       "key": "log",
       "prompt": {
         "emoji": "🪵 ",
@@ -96,7 +96,7 @@
         }
       },
       "profile": {
-        "id": "62880504107552408888",
+        "id": "62447905764548135244",
         "name": "Log Deva",
         "vector": "#LogDeva",
         "title": "Log Deva",
@@ -121,7 +121,7 @@
         "salute": "🤝🫡🪵🕉️🇺🇸",
         "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
         "created": "Sunday, May 21, 2023 at 11:18 PM PST",
-        "updated": "Friday, November 20, 2026 - 4:41:52 PM PST"
+        "updated": "Wednesday, December 2, 2026 - 11:42:32 AM PST"
       }
     },
     "vars": {
