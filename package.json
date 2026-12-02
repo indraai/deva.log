@@ -75,6 +75,15 @@
     "@indra.ai/deva": "^1.68.4",
     "mongodb": "^7.9.1"
   },
+  "eslintConfig": {
+    "parserOptions": {
+      "ecmaVersion": 6
+    }
+  },
+  "engines": {
+    "npm": ">=9.5.1",
+    "node": ">=22"
+  },
   "data": {
     "agent": {
       "id": "62447905764548135244",
