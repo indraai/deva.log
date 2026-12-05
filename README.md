@@ -18,9 +18,9 @@ import log from '@indra.ai/deva.log';
 
 ## Requirements
 
-- Node.js with npm. Log Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Log Deva's `package.json` sets `"node": ">=22"` and `"npm": ">=9.5.1"`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Log Deva is an ES module.
-- `@indra.ai/deva` (Deva Core) and `mongodb` . Both install with Log Deva.
+- `@indra.ai/deva` (Deva Core) and `mongodb`. Both install with Log Deva.
 - A MongoDB server if you want the logs saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
 
 ## Two licenses
@@ -42,30 +42,7 @@ Log Deva reads two features from the client you pass to `init()`. The feature da
 		"concerns": [],
 		"global": [],
 		"devas": {
-			"log": {
-				"uid": "62447905764548135244",
-				"time": 1795221712972,
-				"iso": "2026-11-21T00:41:52.972Z",
-				"utc": "Sat, 21 Nov 2026 00:41:52 GMT",
-				"date": "Wednesday, December 2, 2026 - 11:42:32 AM",
-				"license": "34948472480559228528",
-				"fingerprint": "HWA3wRnWj6us9+DFsK9JK3LP2R250C4iS7puNa+WMRY=",
-				"client": "27l9CQgHobrMikrhkiVH3N6A2GYIwOT/TBGhygYgf5k=",
-				"agent": "nJCa4yJAQOLtusCoXpoJVQa2S+xlRmvhM8sH6OGitmU=",
-				"machine": "DBbSJYoWSzinxR+Kc/RVauFEWkhuAR7uNc1TFUwGIHw=",
-				"core_hash": "1kUD+ES1UUYRhyVI1ZBpfQt/fZit44Z8/H1UkYAEnnw=",
-				"status": "vedic",
-				"warning": "⚡️ Deva declares UNLAWFUL USE, MODIFICATION, INSTALLATION, DUPLICATION, DISTRIBUTION, INTERACTION, or IMPLEMENTATION constitutes VEDIC SAHASA a CRIME of the HIGHEST DEGREE. A FINE amounting to 1000 PANAS (1 pana = 3.5 grams of gold) for each INSTANCE has been ORDAINED the PUNISHMENT for SAHASA of the HIGHEST DEGREE.",
-				"notice": "Any USE or INTERACTION with Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA.",
-				"vectors": "#Quinn #QuinnMichaels #InsideTheNet #IndraAI #DEVA #DevaWorld #License #LicenseDeva #VedicLicenseAgreement",
-				"owner": "Quinn Michaels",
-				"creator": "Quinn Michaels",
-				"salute": "🤝🫡🪪🕉🇺🇸",
-				"copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-				"md5": "PjS0ZaNpEd1ab5PH7J9VGg==",
-				"sha256": "KaYxC/Bo6jx1emFDy19SW8/4GDoJH0yZgIreUipc/+k=",
-				"sha512": "etdDlGM2j69Fv493+AMrLDWMQ1LjXE7LqIBeBz/Ji5HVa3kpjYc5Z4Rb4CWOSgeb0dIaAgWsiUuXouETW9w0zg=="
-			}
+			"log": {"uid": "62447905764548135244"}
 		}
 	},
 	"log": {
@@ -90,7 +67,7 @@ const devas = {log: pkg.VLA}; // goes in features.license.devas
 ```
 
 - `log.global.mongo.uri` is the MongoDB connection string. If it is not set, Log Deva still comes online but builds no MongoDB client, and nothing is saved.
-- `log.global.mongo.database` is the database Log Deva writes to.
+- `log.global.mongo.database` is the database name Log Deva writes to. `onReady` stores it in `this.vars.database` as `${database}_${client_id}`.
 
 ## Load it
 
@@ -101,7 +78,7 @@ const data = await LogDeva.init(client); // client data provided by your loader
 console.log(data.id.uid);
 ```
 
-When the license checks pass, Log Deva walks start, enter, done and ready. In `onReady` it reads `this.log().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database`, and prompts `🪵 Log Deva Ready > VLA:62447905764548135244`.
+When the license checks pass, Log Deva walks start, enter, done and ready. In `onReady` it reads `this.log().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, sets `this.vars.database` to `${database}_${client_id}`, and prompts `🪵 Log Deva Ready > VLA:62447905764548135244`.
 
 Log Deva listens on its own event bus. When it is loaded as a child Deva, Deva Core gives it the parent's event bus, so it hears the questions, answers and asks of every Deva on that bus.
 
@@ -136,9 +113,7 @@ Log Deva has three listeners. Each copies the packet it hears and hands it to `l
 
 The listeners don't wait on the insert, so a slow database never holds up a question or an answer.
 
-If there is no MongoDB client, `log_write` returns `false` without writing. If the insert fails, it reports the failure through `this.err(e, packet, false)`, so Deva Core talks it once on `devacore:error` for Error Deva to record, and `log_write` returns `false`. Log Deva doesn't listen to `devacore:error`, so a failed insert never loops.
-
-When Log Deva itself errors, its `onError` prompts `💣 ERROR!`, logs the error to the console, and rejects with the original error.
+If there is no MongoDB client, `log_write` returns `false` without writing. If the insert fails, `log_write` rejects with the database error, and the write still leaves `this.vars.pending`. The listeners don't wait on the insert and don't catch the rejection, so a failed insert is loud.
 
 ## Inside Log Deva
 
@@ -147,11 +122,10 @@ When Log Deva itself errors, its `onError` prompts `💣 ERROR!`, logs the error
 | `devacore:question` | listener | Calls `this.func.log_write('question', packet)`. |
 | `devacore:answer` | listener | Calls `this.func.log_write('answer', packet)`. |
 | `devacore:ask` | listener | Calls `this.func.log_write('ask', packet)`. |
-| `log_write(type, packet)` | func | Inserts `packet` into the `type` collection of `this.vars.database`. Returns the insert result, or `false` with no client or on failure. |
+| `log_write(type, packet)` | func | Inserts `packet` into the `type` collection of `this.vars.database`. Returns the insert result, or `false` with no client. A failed insert rejects. |
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onReady` | lifecycle | Builds the MongoDB client from the log feature data and prompts the ready message. |
 | `onStop` | lifecycle | Closes the MongoDB client, then calls `this.close(data, resolve)`. |
-| `onError` | lifecycle | Prompts the error message, logs the error, and returns `reject(err)` or `Promise.reject(err)`. |
 | `modules.client` | module | The `MongoClient`, set in `onReady` when a `uri` is given. |
 
 `methods` and `devas` are empty.
@@ -162,7 +136,7 @@ The `vars` in `package.json` hold:
 - `ask`: settings carried in the agent data.
 - `context`: empty.
 
-`this.vars.database` is set in `onReady` from the log feature data.
+`this.vars.database` is set in `onReady` to `${database}_${client_id}`, using the database name from the log feature data.
 
 ## Testing
 
@@ -178,7 +152,7 @@ npm test
 MONGO_URI="mongodb://127.0.0.1:27018" npm test
 ```
 
-The tests always write to their own database, `deva_log_test`, and drop it when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the four MongoDB tests are skipped with a message and the rest still run.
+The tests always write to their own database, `deva_log_test_${client.id}`, and drop it when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the four MongoDB tests are skipped with a message and the rest still run.
 
 The tests build a stub client in code from the core VLA in `@indra.ai/deva/package.json` and the VLA in this package's `package.json`, so no client file is needed. They cover:
 
@@ -194,12 +168,12 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 - a question is written to the question collection (MongoDB)
 - a devacore:answer event is written to the answer collection (MongoDB)
 - a devacore:ask event is written to the ask collection (MongoDB)
-- a failed insert is handed to the stub Error Deva once and log_write answers false
+- a failed insert fails loudly and leaves the pending set
 - log stops through the full chain and closes the database
 - log refuses to start with a bad agent VLA
 - log refuses to start without its agent VLA
 
-The test for `log_write` without a database runs in a child process with a 15 second timeout, so a write that never returns fails that one test instead of holding up the rest. The failed insert test loads a fresh Log Deva as the child of a stub Error Deva, so both share one event bus, and points it at a port that refuses connections, so it runs with or without MongoDB. The stub's `devacore:error` listener logs each error with `console.error` and keeps it for the test to check.
+The test for `log_write` without a database runs in a child process with a 15 second timeout, so a write that never returns fails that one test instead of holding up the rest. The failed insert test loads a fresh Log Deva and points it at a port that refuses connections, so it runs with or without MongoDB. It checks that `log_write` rejects with `MongoServerSelectionError` and that the pending set is empty afterward.
 
 ## Files
 
