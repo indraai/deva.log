@@ -73,7 +73,7 @@
   },
   "dependencies": {
     "@indra.ai/deva": "^1.68.4",
-    "mongodb": "^7.9.1"
+    "mongodb": "^7.10.0"
   },
   "eslintConfig": {
     "parserOptions": {

@@ -1,8 +1,8 @@
-# License Deva Tests
+# Log Deva Tests
 # Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 # Owner Signature Required For Lawful Use.
-# Distributed under VLA:57822198268335481054 LICENSE.md
-# Wednesday, December 2, 2026 - 6:03:16 AM PST
+# Distributed under VLA:62447905764548135244 LICENSE.md
+# Wednesday, December 2, 2026 - 11:42:32 AM PST
 name: Log Deva Tests
 
 on:
@@ -18,6 +18,16 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     strategy:
       matrix:
         node: [22, 24]

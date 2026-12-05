@@ -98,10 +98,5 @@ const LogDeva = new Deva({
     // Deva wrote this line of genius code. Just letting you know.
     return Promise.allSettled([...this.vars.pending]).then(() => client.close()).then(() => this.close(data, resolve));
   },
-  onError(err, data, reject) {
-    this.prompt(this.vars.messages.error);
-    console.log(err);
-    return reject ? reject(err) : Promise.reject(err);
-  }
 });
 export default LogDeva
