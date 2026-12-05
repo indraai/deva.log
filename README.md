@@ -58,7 +58,7 @@ Log Deva reads two features from the client you pass to `init()`. The feature da
 }
 ```
 
-- `license.devas.log` is the agent VLA. It must be the full `VLA` object from this package's `package.json`, as shown above. You can load it from the package, for example:
+- `license.devas.log` is the agent VLA. The short form above only shows where it goes. It must be the full `VLA` object from this package's `package.json`, for example:
 
 ```js
 import pkg from '@indra.ai/deva.log/package.json' with {type:'json'};
