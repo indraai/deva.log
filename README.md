@@ -162,7 +162,6 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 - log agent matches the package
 - log utils answer with trimmed text
 - log help pages name the Deva and carry the package license
-- the log feature method signs the packet
 - log_write saves a packet to the test database (MongoDB)
 - log_write without a database returns false
 - a question is written to the question collection (MongoDB)
