@@ -18,7 +18,6 @@ import {MongoClient} from 'mongodb';
 import Deva from '@indra.ai/deva';
 import core from '@indra.ai/deva/package.json' with {type:'json'};
 import pkg from './package.json' with {type:'json'};
-import feature from './feature/methods.js';
 import LOG from './index.js';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
@@ -140,18 +139,6 @@ test('log help pages name the Deva and carry the package license', async () => {
 	const license = await LOG.help('main:license', DIR);
 	assert.match(license, new RegExp(`^uid: ${pkg.VLA.uid}$`, 'm'), 'license uid');
 	for (const t of TIERS) assert.ok(license.includes(`${t}: ${pkg.VLA[t]}`), `${t} hash in the license help`);
-});
-
-test('the log feature method signs the packet', async () => {
-	const calls = [];
-	const sign = async (a, b, c) => {
-		calls.push([a, b, c]);
-		return 'signed';
-	};
-	const self = {methods: {sign}};
-	const packet = {test: TEST_ID};
-	assert.equal(await feature.log.call(self, packet), 'signed');
-	assert.deepEqual(calls, [['log', 'default', packet]]);
 });
 
 test('log_write saves a packet to the test database', {skip: MONGO_SKIP}, async () => {

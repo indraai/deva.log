@@ -181,7 +181,7 @@ The test for `log_write` without a database runs in a child process with a 15 se
 | --- | --- |
 | `index.js` | The Log Deva. |
 | `package.json` | Package info, the package VLA, and the agent and vars data under `data`. |
-| `feature/methods.js` | A `log(packet)` feature method that signs the packet with `this.methods.sign('log', 'default', packet)`. |
+| `feature/methods.js` | Feature methods that the feature loader binds at runtime (empty for now). |
 | `help/main.feecting` | The main help page and the license block. |
 | `help/corpus.feecting` | The help corpus. |
 | `index.test.js` | The tests. |

@@ -5,9 +5,4 @@
 // Distributed under VLA:62447905764548135244 LICENSE.md  
 // Wednesday, December 2, 2026 - 11:42:32 AM PST
 
-export default {
-	async log(packet) {
-		const log = await this.methods.sign('log', 'default', packet);
-		return log;
-	}
-};
+export default {};
