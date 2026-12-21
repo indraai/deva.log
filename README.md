@@ -1,6 +1,6 @@
 # Log Deva
 
-[![npm](https://img.shields.io/npm/v/@indra.ai/deva.log)](https://www.npmjs.com/package/@indra.ai/deva.log) [![Tests](https://github.com/indraai/deva.log/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.log/actions/workflows/test.yml) [![Publish](https://github.com/indraai/deva.license/actions/workflows/publish.yml/badge.svg)](https://github.com/indraai/deva.log/actions/workflows/publish.yml)
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.log)](https://www.npmjs.com/package/@indra.ai/deva.log) [![Tests](https://github.com/indraai/deva.log/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.log/actions/workflows/test.yml) [![Publish](https://github.com/indraai/deva.log/actions/workflows/publish.yml/badge.svg)](https://github.com/indraai/deva.log/actions/workflows/publish.yml)
 
 This is the README file for Log Deva, a component of the Deva system.
 
