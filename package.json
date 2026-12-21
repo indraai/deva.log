@@ -72,8 +72,8 @@
     "url": "https://github.com/indraai/deva.log/issues"
   },
   "dependencies": {
-    "@indra.ai/deva": "^1.68.18",
-    "mongodb": "^7.10.0"
+    "@indra.ai/deva": "^1.68.38",
+    "mongodb": "^7.10.1"
   },
   "eslintConfig": {
     "parserOptions": {
